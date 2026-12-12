@@ -1,9 +1,8 @@
 package com.springboot.practice.student_management_api.properties;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
-import org.springframework.stereotype.Component;
 
-@Component
+// @Component
 @ConfigurationProperties("student-prop")
 public class StudentProperties {
 
