@@ -13,6 +13,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.springboot.practice.student_management_api.dto.CreateStudentRequestDto;
+import com.springboot.practice.student_management_api.dto.StudentResponseDto;
+import com.springboot.practice.student_management_api.dto.UpdateStudentRequestDto;
 import com.springboot.practice.student_management_api.entity.Student;
 import com.springboot.practice.student_management_api.service.StudentService;
 
@@ -27,8 +30,8 @@ public class StudentController {
     }
 
     @PostMapping
-    public ResponseEntity<Student> create(@RequestBody Student student){
-        return ResponseEntity.status(HttpStatus.CREATED).body(studentService.saveStudent(student));
+    public ResponseEntity<StudentResponseDto> create(@RequestBody CreateStudentRequestDto createStudentRequestDto){
+        return ResponseEntity.status(HttpStatus.CREATED).body(studentService.saveStudent(createStudentRequestDto));
     }
 
     @GetMapping("/{id}")
@@ -46,12 +49,12 @@ public class StudentController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Student> update(@PathVariable Long id, @RequestBody Student student){
-        Student updatedStudent = studentService.updateStudent(id, student);
-        if(updatedStudent==null){
+    public ResponseEntity<StudentResponseDto> update(@PathVariable Long id, @RequestBody UpdateStudentRequestDto updateStudentRequestDto){
+        StudentResponseDto studentResponseDto = studentService.updateStudent(id, updateStudentRequestDto);
+        if(studentResponseDto==null){
             return ResponseEntity.notFound().build();
         }
-        return ResponseEntity.status(HttpStatus.OK).body(updatedStudent);
+        return ResponseEntity.status(HttpStatus.OK).body(studentResponseDto);
     }
 
     @DeleteMapping("/{id}")
